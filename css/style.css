@@ -380,20 +380,53 @@
  .footer-bottom{
   text-align: start;
  }
- .form-contact-us {
-  width: 350px;
- }
- .input-your-name ,.input-email,.input-message {
+/* فورم التواصل */
+.form-contact-us {
+  flex: 1;
+  max-width: 300px;
+}
+
+.form-contact-us form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; 
+}
+
+.form-contact-us input,
+.form-contact-us textarea {
   width: 100%;
- }
- .form-contact-us .input-your-name input ,.input-email input ,.input-message textarea ,input[type="submit"] {
-  width: 100%;
-  padding: 6px 5px;
-  border-radius: 3px;
-  border: none;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
   outline: none;
-  margin-top: 5px
- }
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.form-contact-us input:focus,
+.form-contact-us textarea:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.form-contact-us textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-contact-us input[type="submit"] {
+  background-color: #007bff;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  padding: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.form-contact-us input[type="submit"]:hover {
+  background-color: #0056b3;
+}
 
  
  
