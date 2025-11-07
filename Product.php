@@ -4,16 +4,33 @@
         <h2 class="Title-fast-buys">المنتجات  </h2>
 
          <div class="classification">
-                <div class="click-classification" onclick="ShowCategory()">
+            <div class="collocationClassifincation">
+
+                <div class="click-classification-Category" onclick="ShowCategory()">
                     <h3 >تصنيف للمنتجات</h3>
                     <span><i class="bi bi-chevron-down"></i></span>
-                    
+
                 </div>
                 <ul   class="category">
                     <li data-value="man"  onclick="selectCategory(this)">رجالي</li>
                     <li data-value="kids" onclick="selectCategory(this)">اطفال</li>
                     <li data-value="women"onclick="selectCategory(this)">نساء</li>
                 </ul>
+            </div>
+            <div class="collocationClassifincation">
+
+                <div class="click-classification-Size" onclick="ShowSize()">
+                    <h3 >تصنيف المقاس</h3>
+                    <span><i class="bi bi-chevron-down"></i></span>
+
+                </div>
+                <ul   class="categorySize">
+                    <li data-value="S"  onclick="selectCategory(this)">S</li>
+                    <li data-value="M" onclick="selectCategory(this)">M</li>
+                    <li data-value="L"onclick="selectCategory(this)">L</li>
+                    <li data-value="XL"onclick="selectCategory(this)">XL</li>
+                </ul>
+            </div>
          </div>
         <div class="content" id="product">
 

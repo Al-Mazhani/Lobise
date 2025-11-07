@@ -127,18 +127,21 @@
   }
   .classification {
     background-color: var(--color-bg);
-    width: 10%;
+    width: 100%;
     border: none;
     outline: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
   }
-  .click-classification {
+  .click-classification-Category,.click-classification-Size {
    width: 100%;
    display: flex;
    justify-content: space-between;
    align-items: center;
    cursor: pointer;
   }
-  .classification .category {
+  .classification .category ,.categorySize{
     width: 100px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     display: none;
@@ -149,14 +152,15 @@
     padding: 2px;
     position: absolute;
     border-radius: 5px;
+    
   }
-  .category li {
+  .category li ,.categorySize {
     padding: 5px;
     border-radius: 5px;
     cursor: pointer;
     margin: 5px 0px;
   }
-  .category li:hover {
+  .category li:hover,.categorySize li:hover {
     background-color: rgba(0,0,0,0.1);
   }
 

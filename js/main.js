@@ -34,3 +34,21 @@ function selectCategory(ValueSelectCategroy) {
     let value = ValueSelectCategroy ;
     console.log(value);
 }
+function ShowSize() {
+    let category = document.querySelector('.categorySize');
+    if(category.style.display === "block") {
+        category.style.display = "none";
+        SpanIconCategory.classList.remove('bi-chevron-up');
+        SpanIconCategory.classList.add('bi-chevron-down');
+    }
+    else {
+        category.style.display = "block";
+        SpanIconCategory.classList.remove('bi-chevron-down');
+        SpanIconCategory.classList.add('bi-chevron-up')
+    }
+
+}
+function selectCategory(ValueSelectCategroy) {
+    let value = ValueSelectCategroy ;
+    console.log(value);
+}
