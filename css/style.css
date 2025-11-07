@@ -1,0 +1,399 @@
+ * {
+    margin: 0px;
+    padding: 0px;
+ }
+ a {
+  text-decoration: none;
+  color: var(--color-bg);
+ }
+ :root {
+  --color-bg: #f5f5f5;       
+  --color-text: #000000;     /* النصوص */
+  --color-primary: #000000;  /* أزرار وروابط رئيسية */
+  --color-secondary: #FFFFFF; /* نص على خلفية سوداء */
+ }
+ html {
+  scroll-behavior: smooth;
+ }
+ body {
+    background-color: var(--color-bg);
+    width: 100%;
+    height: 100%;
+     font-family: 'Cairo', sans-serif;
+ }
+ header {
+   width: 100%;
+
+   background-color: var(--color-secondary);
+   position: fixed;
+   z-index: 100000;
+ }
+ header .containr {
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0px 20px;
+ }
+ header nav {
+    width: 300px;
+ }
+ header nav ul  {
+    margin-left: 10px;
+   display: flex;
+   justify-content: space-between;
+ }
+ header nav ul li {
+    list-style: none;
+}
+ header nav ul li a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+.logo {
+  width: 150px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+}
+
+  .logo img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+  .search {
+    width: 200px;
+    display: flex;
+    border-bottom: 1px solid black;
+  }
+  .search input {
+    width: 100%;
+    padding: 1%;
+    outline: none;
+    border: none;
+  }
+  .search button {
+    border:none;
+    padding: 0px;
+    background-color: var(--color-secondary);
+    cursor: pointer;
+    }
+
+  .content-index {
+    width: 100%;
+    height: 70vh;
+    background-image: url('../images/clem-onojeghuo-iuvLYv85r40-unsplash.jpg');
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-color: var(--color-bg);
+    
+  }
+  .content {
+    display: grid;
+    grid-template-columns:  1fr 1fr 1fr  1fr;
+    justify-content: center; /* يوسّط الشبكة أفقيًا */
+    gap: 20px; /* المسافة بين العناصر */
+    padding: 20px;
+  }
+  .Title-fast-buys {
+    text-align: center;
+    padding-top: 8%;
+    
+ 
+  }
+
+  .cartshop {
+    width: 100px;
+    display: flex;
+    justify-content: space-between;
+
+  }
+  .cartshop a  {
+    font-weight: bold;
+    color: var(--color-text);
+  }
+
+  .cartshop a span {
+    font-size: 10px;
+    position: relative;
+    right: -25px;
+    color: green;
+  } 
+  .containr {
+    width: 90%;
+    margin: 0 auto
+  }
+  .classification {
+    background-color: var(--color-bg);
+    width: 10%;
+    border: none;
+    outline: none;
+  }
+  .click-classification {
+   width: 100%;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   cursor: pointer;
+  }
+  .classification .category {
+    width: 100px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    display: none;
+    height: fit-content;
+    z-index: 100;
+    list-style: none;
+    background-color: var(--color-secondary);
+    padding: 2px;
+    position: absolute;
+    border-radius: 5px;
+  }
+  .category li {
+    padding: 5px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 5px 0px;
+  }
+  .category li:hover {
+    background-color: rgba(0,0,0,0.1);
+  }
+
+
+
+  .product-box {
+    width: 250px;
+    overflow: hidden;
+    margin: 15px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+}
+
+ .product-box a {
+     color: inherit;
+     text-decoration: none;
+     display: block;
+ }
+ 
+ .product-box img {
+     width: 100%;
+     height: 200px;
+     object-fit: cover;
+ }
+ 
+ .product-box h3 {
+     font-size: 18px;
+     margin: 10px 0 5px 0;
+     padding-right: 8px;
+ }
+ 
+ .product-box .description {
+     font-size: 14px;
+     color: #666;
+     margin-bottom: 10px;
+     padding-right: 8px;
+
+ }
+ 
+ .product-box .price {
+     font-size: 16px;
+     font-weight: bold;
+     color: #333;
+     padding-right: 8px;
+
+ }
+  .addToCart,
+ .likeMe {
+   display: inline-block;
+   padding: 10px 20px;
+   margin: 5px;
+   color: var(--color-primary);
+   cursor: pointer;
+   border-radius: 5px;
+   text-align: center;
+   transition: 0.3s;
+   user-select: none;
+   font-size: 17px;
+   font-weight: bold;
+   position: absolute ;
+   left: 10px;
+   bottom: 0px;
+ }
+ .likeMe {
+  top: 200px;  
+}
+ 
+ .addToCart:hover,.likeMe:hover {
+   background-color: gray;
+   color: #fff;
+ }
+ 
+ .addToCart:active,
+ .likeMe:active {
+   transform: scale(0.95);
+ }
+ /* Start Product Inof */
+.product-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px; 
+    padding: 20px;
+    position: relative;
+}
+
+.description-product {
+    flex: 1 1 300px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* مسافة بين العنوان والفقرات والنموذج */
+}
+
+.description-product h1 {
+    margin-top: 200px; /* إزالة الهامش الكبير */
+}
+
+.chose-size form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+.chose-size select {
+    width: 120px; 
+    padding: 5px;
+}
+
+.chose-size i.addToCart,
+.chose-size i.likeMe {
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 10px;
+    color: #000;
+}
+
+.chose-size input[type="submit"] {
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+
+.image-product {
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.image-product img {
+    width: 80%;
+    height: 80%;
+    object-fit: cover;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  }
+  
+  
+  /* End Product Inof */
+  
+  /* Start Sign Up */
+.sign-up {
+    width: 35vw;
+    min-width: 300px; /* لتناسب الشاشات الصغيرة */
+    margin: 0 auto 100px auto;
+    padding: 30px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.sign-up form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.sign-up form label {
+    margin: 10px 0 5px 0;
+    font-weight: bold;
+}
+
+.sign-up form input {
+    width: 100%;
+    padding: 8px 10px;
+    outline: none;
+    border: 1px solid #000;
+    border-radius: 7px;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+}
+
+.sign-up form input[type="submit"] {
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+    border: none;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+.sign-up form input[type="submit"]:hover {
+    background-color: #0056b3;
+}
+
+ .title-signup {
+  padding-top:100px;
+  text-align: center;
+ }
+ /* End Sign Up */
+ /* start Heart Ditles */
+  .heart-list ,.cart-ditles {
+  width: 100%;
+  height: 90vh;
+  padding-top: 70px;
+ }
+ /* End Heart Ditles */
+ footer {
+  width: 100%;
+  height: 250px;
+  background-color: black;
+  color: var(--color-bg);
+ }
+
+ footer .containr {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+ }
+ .footer-about {
+  width: 200px;
+  text-align: start;
+ }
+
+ .social-icons a {
+  display: inline-block;
+  padding-top: 10px;
+  margin: 0px 10px;
+ }
+ .footer-bottom{
+  text-align: start;
+ }
+ .form-contact-us {
+  width: 350px;
+ }
+ .input-your-name ,.input-email,.input-message {
+  width: 100%;
+ }
+ .form-contact-us .input-your-name input ,.input-email input ,.input-message textarea ,input[type="submit"] {
+  width: 100%;
+  padding: 6px 5px;
+  border-radius: 3px;
+  border: none;
+  outline: none;
+  margin-top: 5px
+ }
+
+ 
+ 
