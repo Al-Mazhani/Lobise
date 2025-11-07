@@ -46,7 +46,7 @@
                        <label for="addrees">العنوان</label>
                        <input type="text" name="addrees" id="addrees" placeholder="إدخل عنوانك" required>
                        <label for="phone">الهاتف</label>
-                       <input type="number" name="phone" id="phone" required placeholder="إدخل رقم هاتفك">
+                       <input type="text" name="phone" id="phone" required placeholder="إدخل رقم هاتفك">
                        <input type="submit" value="انشاء حساب" name="submit">
                     </form> 
                 </div>
