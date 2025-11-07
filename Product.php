@@ -6,9 +6,9 @@
          <div class="classification">
             <div class="collocationClassifincation">
 
-                <div class="click-classification-Category" onclick="ShowCategory()">
+                <div class="click-classification-Category" >
                     <h3 >تصنيف للمنتجات</h3>
-                    <span><i class="bi bi-chevron-down"></i></span>
+                    <span onclick="ShowCategory()"><i class="bi bi-chevron-down"></i></span>
 
                 </div>
                 <ul   class="category">
@@ -19,9 +19,9 @@
             </div>
             <div class="collocationClassifincation">
 
-                <div class="click-classification-Size" onclick="ShowSize()">
+                <div class="click-classification-Size" >
                     <h3 >تصنيف المقاس</h3>
-                    <span><i class="bi bi-chevron-down"></i></span>
+                    <span onclick="ShowSize()"><i class="bi bi-chevron-down"></i></span>
 
                 </div>
                 <ul   class="categorySize">

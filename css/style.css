@@ -139,8 +139,11 @@
    display: flex;
    justify-content: space-between;
    align-items: center;
-   cursor: pointer;
   }
+  .click-classification-Category span, .click-classification-Size span {
+    cursor: pointer;
+  }
+
   .classification .category ,.categorySize{
     width: 100px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
