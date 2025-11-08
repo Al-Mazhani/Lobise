@@ -210,6 +210,12 @@
      padding-right: 8px;
 
  }
+ .discount {
+  position: absolute;
+  top: 10px;
+  left: 5px;
+  color: green;
+ }
   .addToCart,
  .likeMe {
    display: inline-block;
