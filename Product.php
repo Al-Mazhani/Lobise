@@ -1,5 +1,12 @@
+ <?php 
+require 'index.php';
+$Product = new cls_Product($conn);
+$AllProducts = $Product->GetAllProducts();
+
+?>
 <?php include("header.php")?>
 
+ 
     <div class="containr" >
         <h2 class="Title-fast-buys">المنتجات  </h2>
 
@@ -33,19 +40,24 @@
             </div>
          </div>
         <div class="content" id="product">
-
-          <div class="product-box">
-                <a href="product.php">
-                    <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
-                    <h3>اسم المنتج</h3>
-                    <p class="description">وصف قصير للمنتج هنا.</p>
-                    <p class="price">$25.00</p>
-                    
-                </a>
-                <i onclick="addToHeart(this)" title="Like" class="bi bi-heart likeMe"></i>
-                 <i  onclick="addToCart(this)"title="Add To cart" class="bi bi-cart-plus addToCart"></i>
-         </div>
-          <div class="product-box">
+    <?php
+    for($i = 0 ; $i < count($AllProducts); $i++){
+    echo '    
+        <div class="product-box">
+        <a href="product.php?'.$AllProducts[$i]["product_id"].'">
+        <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
+        <h3>اسم المنتج</h3>
+        <p class="description">وصف قصير للمنتج هنا.</p>
+        <p class="price">$25.00</p>
+        
+        </a>
+        <i onclick="addToHeart(this)" title="Like" class="bi bi-heart likeMe"></i>
+        <i  onclick="addToCart(this)"title="Add To cart" class="bi bi-cart-plus addToCart"></i>
+        </div>
+        ';
+    }  
+    ?>
+        <div class="product-box">
                 <a href="product.php">
                     <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
                     <h3>اسم المنتج</h3>
