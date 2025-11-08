@@ -13,6 +13,7 @@ likeCountSpan.innerHTML = Likecounter;
 function addToCart(el) {
     CartCount++;
     CartCountSpan.innerHTML = CartCount;
+    console.log(el)
 }
 let SpanIconCategory = document.querySelector('.click-classification span i');
 

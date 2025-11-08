@@ -1,22 +1,4 @@
-<?php 
-  require 'conntectDB.php';
-  $conn = contentDB();
- class cls_Product {
-    private $conn ;
-    function __construct($conn) {
-     $this->conn = $conn;
-    }
-    function GetAllProducts(){
-     $QueryGetAllProducts = "SELECT * FROM products";
-     $result = mysqli_query($this->conn ,$QueryGetAllProducts);
-     $Products = [];
-     while($row = mysqli_fetch_assoc($result)){
-      $Products[] = $row;   
-     }
-     return $Products;
-    }
- }
-?>
+
 <?php include("header.php")?>
 
 <div class="content-index">

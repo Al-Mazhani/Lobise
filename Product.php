@@ -1,8 +1,5 @@
  <?php 
-require 'index.php';
-$Product = new cls_Product($conn);
-$AllProducts = $Product->GetAllProducts();
-
+require 'classes/ProductMangment.php';
 ?>
 <?php include("header.php")?>
 
@@ -41,69 +38,29 @@ $AllProducts = $Product->GetAllProducts();
          </div>
         <div class="content" id="product">
     <?php
-    for($i = 0 ; $i < count($AllProducts); $i++){
-    echo '    
-        <div class="product-box">
-        <a href="product.php?'.$AllProducts[$i]["product_id"].'">
-        <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
-        <h3>اسم المنتج</h3>
-        <p class="description">وصف قصير للمنتج هنا.</p>
-        <p class="price">$25.00</p>
-        
+for($i = 0; $i < count($AllProducts); $i++){
+    echo '<div class="product-box">
+        <a href="product-ditiles.php?id='.$AllProducts[$i]["product_id"].'">
+            <img src="'.$AllProducts[$i]["image"].'" alt="'.$AllProducts[$i]["product_name"].'" title="See The Product">
+            <h3>'.$AllProducts[$i]["product_name"].'</h3>
+            <p class="description">'.$AllProducts[$i]["description"].'</p>
         </a>
-        <i onclick="addToHeart(this)" title="Like" class="bi bi-heart likeMe"></i>
-        <i  onclick="addToCart(this)"title="Add To cart" class="bi bi-cart-plus addToCart"></i>
+        <div class="product-actions">
+            <p class="price">
+                $'.$AllProducts[$i]["price"].'
+                '.($AllProducts[$i]["old_price"] ? '<span class="discount">'.$AllProducts[$i]["old_price"].'%</span>' : '').'
+            </p>
+            <button onclick="addToHeart('.$AllProducts[$i]["product_id"].')" title="أعجبني" aria-label="إضافة للمفضلة">
+                <i class="bi bi-heart likeMe"></i>
+            </button>
+            <button onclick="addToCart('.$AllProducts[$i]["product_id"].')" title="أضف إلى السلة" aria-label="إضافة إلى السلة">
+                <i class="bi bi-cart-plus addToCart"></i>
+            </button>
         </div>
-        ';
-    }  
-    ?>
-        <div class="product-box">
-                <a href="product.php">
-                    <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
-                    <h3>اسم المنتج</h3>
-                    <p class="description">وصف قصير للمنتج هنا.</p>
-                    <p class="price">$25.00</p>
-                    
-                </a>
-                <i onclick="addToHeart(this)" title="Like" class="bi bi-heart likeMe"></i>
-                 <i  onclick="addToCart(this)"title="Add To cart" class="bi bi-cart-plus addToCart"></i>
-         </div>
-          <div class="product-box">
-                <a href="product.php">
-                    <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
-                    <h3>اسم المنتج</h3>
-                    <p class="description">وصف قصير للمنتج هنا.</p>
-                    <p class="price">$25.00</p>
-                    
-                </a>
-                <i onclick="addToHeart(this)" title="Like" class="bi bi-heart likeMe"></i>
-                 <i  onclick="addToCart(this)"title="Add To cart" class="bi bi-cart-plus addToCart"></i>
-         </div>
-          <div class="product-box">
-                <a href="product.php">
-                    <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
-                    <h3>اسم المنتج</h3>
-                    <p class="description">وصف قصير للمنتج هنا.</p>
-                    <p class="price">$25.00</p>
-                    
-                </a>
-                <i onclick="addToHeart(this)" title="Like" class="bi bi-heart likeMe"></i>
-                 <i  onclick="addToCart(this)"title="Add To cart" class="bi bi-cart-plus addToCart"></i>
-         </div>
-          <div class="product-box">
-                <a href="product.php">
-                    <img src="images/imageOne.jpg" alt="Product Name" title="See The Product">
-                    <h3>اسم المنتج</h3>
-                    <p class="description">وصف قصير للمنتج هنا.</p>
-                    <p class="price">$25.00</p>
-                    
-                </a>
-                <i onclick="addToHeart(this)" title="Like" class="bi bi-heart likeMe"></i>
-                 <i  onclick="addToCart(this)"title="Add To cart" class="bi bi-cart-plus addToCart"></i>
-         </div>
-          
+    </div>';
+}
+ ?>
 
- 
         </div>
     </div>
     <script src="js/main.js"></script>
