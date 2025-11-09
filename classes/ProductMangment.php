@@ -25,12 +25,26 @@
       $result = mysqli_stmt_get_result($stmt);
       return new cls_product (mysqli_fetch_assoc($result));
    }
+
+   // Add Product
+   public function AddProduct(cls_product $Product){
+    $queryAddProduct = "INSERT INTO products (product_name,description,price,old_price,image,category,stock,size) VALUES (?,?,?,?,?,?,?,?)";
+    $stmt = $this->conn->prepare($queryAddProduct);
+    $stmt->bind_param("ssddssii",$Product->GetProduct_name(),$Product->GetProduct_description(),$Product->GetProduct_price(),$Product->GetProduct_old_price(),$Product->GetProduct_image(),$Product->GetProduct_category(),$Product->GetProduct_stock(),$Product->GetProduct_size());
+    return ($stmt->execute()) ? true : false; 
+   }
    
+   // Delete Product
+   public function DeleteProduct(cls_product $Product){
+      $QueryDeleteProudct = "DELETE  FROM products WHERE product_id = ?";
+      $stmt = $this->conn->prepare($QueryDeleteProudct);
+      $stmt->bind_param("i" ,$Product->GetProduct_Id());
+      return ($stmt->execute()) ? true : false;
+   }
  }
+
 $Product = new cls_ProductModel($conn);
 $AllProducts = $Product->GetAllProducts();
 $idProduct = isset($_GET['id']) ? intval($_GET['id']) : 0;
-
 $GetProductById = $Product->GetProductById($idProduct);
-
 ?>
