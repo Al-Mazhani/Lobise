@@ -23,8 +23,9 @@
       mysqli_stmt_bind_param($stmt,"i",$id);
       mysqli_stmt_execute($stmt);
       $result = mysqli_stmt_get_result($stmt);
-      return mysqli_fetch_assoc($result);
+      return new cls_product (mysqli_fetch_assoc($result));
    }
+   
  }
 $Product = new cls_ProductModel($conn);
 $AllProducts = $Product->GetAllProducts();
