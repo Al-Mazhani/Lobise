@@ -7,9 +7,10 @@
 
     // AddUser
     public function AddUser(cls_User $user){
+      $password_hashed = password_hash($user->GetUserPassword(), PASSWORD_DEFAULT);
       $QueryAddUser = "INSERT INTO users (full_name,email_user,password_user,addrees_user,phone_user) VALUES (?,?,?,?,?)";
       $stmt = $this->conn->prepare($QueryAddUser);
-      $stmt->bind_param("sssss",$user->GetUserFullName(),$user->GetUserEmail(),$user->GetUserPassword(),$user->GetUserAddrees(),$user->GetUserPhone());
+      $stmt->bind_param("sssss",$user->GetUserFullName(),$user->GetUserEmail(),$password_hashed,$user->GetUserAddrees(),$user->GetUserPhone());
       return $stmt->execute();
     }
     // Get All users
@@ -53,7 +54,21 @@
         $stmt->bind_param("sssi",$user->GetUserFullName(),$user->GetUserAddrees(),$user->GetUserPhone(),$user->GetUserId());
         return $stmt->execute();
 
-    } 
+    }
+    
+    // Log In User
+    public function AccountExists(cls_User $User){
+      $QueryAccountExists = "SELECT * FROM users WHERE email_user ? AND password = ?";
+      $stmt = $this->conn->prepare($$QueryAccountExists);
+      $stmt->bind_param("ss",$User->GetUserEmail(),$User->GetUserPassword());
+         $stmt->execute();
+          $result = $stmt->get_result();
+      if($result->num_rows > 0){
+        $row = $result->fetch_assoc();
+        return password_verify($User->GetUserPassword(), $row['password_user']);
+      }
+      return false;
+    }
   }
 
 ?>
