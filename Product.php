@@ -1,5 +1,5 @@
  <?php 
-require 'classes/ProductMangment.php';
+require 'classes/ProductManagement.php';
 ?>
 <?php include("header.php")?>
 

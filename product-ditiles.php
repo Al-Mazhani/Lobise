@@ -1,6 +1,6 @@
 
 <?php
-require 'classes/ProductMangment.php';
+require 'classes/ProductManagement.php';
 
 $AllProducts = $Product->GetAllProducts();
 ?>
