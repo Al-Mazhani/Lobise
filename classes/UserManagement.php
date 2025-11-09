@@ -1,6 +1,6 @@
 <?php
    require 'conntectDB.php';
-     require 'classes/class_User.php';
+   require 'classes/class_User.php';
   class UserManagement {
     private $conn;
     function __construct($conn) {$this->conn = $conn;}
