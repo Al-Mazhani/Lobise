@@ -256,7 +256,10 @@
  .likeMe:active {
    transform: scale(0.95);
  }
- /* Start Product Inof */
+ /* Start Product Inof */ 
+ #product {
+  height: 100vh;
+ }
 .product-info {
     display: flex;
     flex-wrap: wrap;

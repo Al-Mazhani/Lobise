@@ -4,7 +4,7 @@ require 'classes/ProductMangment.php';
 <?php include("header.php")?>
 
  
-    <div class="containr" >
+    <div class="containr" id="product">
         <h2 class="Title-fast-buys">المنتجات  </h2>
 
          <div class="classification">
@@ -36,30 +36,30 @@ require 'classes/ProductMangment.php';
                 </ul>
             </div>
          </div>
-        <div class="content" id="product">
+        <div class="content" >
     <?php
-for($i = 0; $i < count($AllProducts); $i++){
-    echo '<div class="product-box">
-        <a href="product-ditiles.php?id='.$AllProducts[$i]["product_id"].'">
-            <img src="'.$AllProducts[$i]["image"].'" alt="'.$AllProducts[$i]["product_name"].'" title="See The Product">
-            <h3>'.$AllProducts[$i]["product_name"].'</h3>
-            <p class="description">'.$AllProducts[$i]["description"].'</p>
-        </a>
-        <div class="product-actions">
-            <p class="price">
-                $'.$AllProducts[$i]["price"].'
-                '.($AllProducts[$i]["old_price"] ? '<span class="discount">'.$AllProducts[$i]["old_price"].'%</span>' : '').'
-            </p>
-            <button onclick="addToHeart('.$AllProducts[$i]["product_id"].')" title="أعجبني" aria-label="إضافة للمفضلة">
-                <i class="bi bi-heart likeMe"></i>
-            </button>
-            <button onclick="addToCart('.$AllProducts[$i]["product_id"].')" title="أضف إلى السلة" aria-label="إضافة إلى السلة">
-                <i class="bi bi-cart-plus addToCart"></i>
-            </button>
-        </div>
-    </div>';
-}
- ?>
+    foreach($AllProducts as $product){
+        echo '<div class="product-box">
+            <a href="product-ditiles.php?id='.$product->GetProduct_Id().'">
+                <img src="'.$product->GetProduct_image().'" alt="'.$product->GetProduct_name().'" title="See The Product">
+                <h3>'.$product->GetProduct_name().'</h3>
+                <p class="description">'.$product->GetProduct_description().'</p>
+            </a>
+            <div class="product-actions">
+                <p class="price">
+                    $'.$product->GetProduct_price().'
+                    '.($product->GetProduct_old_price() ? '<span class="discount">'.$product->GetProduct_old_price().'%</span>' : '').'
+                </p>
+                <button onclick="addToHeart('.$product->GetProduct_Id().')" title="أعجبني" aria-label="إضافة للمفضلة">
+                    <i class="bi bi-heart likeMe"></i>
+                </button>
+                <button onclick="addToCart('.$product->GetProduct_Id().')" title="أضف إلى السلة" aria-label="إضافة إلى السلة">
+                    <i class="bi bi-cart-plus addToCart"></i>
+                </button>
+            </div>
+        </div>';
+    }
+     ?>
 
         </div>
     </div>

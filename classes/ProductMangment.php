@@ -1,7 +1,8 @@
 <?php 
   require 'conntectDB.php';
+  require 'classes/class_Product.php';
   $conn = contentDB();
- class cls_Product {
+ class cls_ProductModel {
     private $conn ;
     function __construct($conn) {
      $this->conn = $conn;
@@ -12,7 +13,7 @@
      $result = mysqli_query($this->conn ,$QueryGetAllProducts);
      $Products = [];
      while($row = mysqli_fetch_assoc($result)){
-      $Products[] = $row;   
+      $Products[] = new cls_product ($row);   
      }
      return $Products;
     }
@@ -25,7 +26,7 @@
       return mysqli_fetch_assoc($result);
    }
  }
-$Product = new cls_Product($conn);
+$Product = new cls_ProductModel($conn);
 $AllProducts = $Product->GetAllProducts();
 $idProduct = isset($_GET['id']) ? intval($_GET['id']) : 0;
 

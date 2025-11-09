@@ -40,9 +40,26 @@
     public function GetProduct_updated_at(){return $this->udpated_at;}
 
     // Setters
-    public function SetName(){
-         if(!empty($name)){
-        $this->product_name = $name;
+    public function SetName($Newname){
+         if(!empty($Newname)){
+        $this->product_name = $Newname;
+    }
+    }
+    public function SetCategory($NewCategory){
+         if(!empty($NewCategory)){
+            if($NewCategory == 'L' || $NewCategory == 'X' || $NewCategory == 'XL' ){
+                $this->category = $NewCategory;
+            }
+            else{
+                return false;
+            }
+        } else {
+            return "No Value";
+        }
+    }
+    public function SetSize($newSize){
+         if(!empty($newSize)){
+        $this->size  = $newSize;
     }
     }
     public function SetDescription($NewDescription) {
@@ -58,16 +75,7 @@
             $this->stock = $stock;
         }
     }
-    public function UpdatePrice($NewPrice){
-     if($NewPrice >= 0) {
-        $this->price = $NewPrice;
-     }
-    }
-    public function UpdateStock($NewStock){
-     if($NewStock >= 0) {
-        $this->stock = $NewStock;
-     }
-    }
+
     public function isInStock(){
     return $this->stock > 0;
     }
